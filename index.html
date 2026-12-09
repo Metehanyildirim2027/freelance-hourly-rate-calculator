@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance & Side Hustle Hourly Rate Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background: #0f1117;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #181b24;
+      border: 1px solid #2b3040;
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.16);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+    .field {
+      margin-bottom: 13px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      background: #10131a;
+      border: 1px solid #2e3446;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus {
+      border-color: #f97316;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+      transition: transform 0.12s, opacity 0.2s;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .result-box {
+      display: none;
+      margin-top: 18px;
+      background: #10131a;
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .rate-label {
+      font-size: 12px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .rate-value {
+      font-size: 34px;
+      font-weight: 800;
+      color: #fb923c;
+      margin: 4px 0 8px;
+    }
+    .tier-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.16);
+      color: #fdba74;
+      margin-bottom: 12px;
+    }
+    .breakdown {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat {
+      background: #181b24;
+      border: 1px solid #262b38;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .stat span {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .stat strong {
+      font-size: 14px;
+      color: #f8fafc;
+    }
+    .copy-btn {
+      width: 100%;
+      background: #1e2330;
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Free Creator & Freelance Tool</div>
+    <h1>Freelance & Side Hustle Hourly Rate Calculator</h1>
+    <p class="subtitle">Find your real minimum hourly rate after taxes, expenses & unbilled hours.</p>
+
+    <div class="field">
+      <label for="currency">Currency</label>
+      <select id="currency">
+        <option value="$">USD ($)</option>
+        <option value="£">GBP (£)</option>
+        <option value="€">EUR (€)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="targetIncome">Target Monthly Take-Home Income</label>
+      <input type="number" id="targetIncome" placeholder="e.g. 3500" min="1" />
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="weeklyHours">Work Hours / Week</label>
+        <input type="number" id="weeklyHours" placeholder="e.g. 20" min="1" max="120" />
+      </div>
+      <div class="field">
+        <label for="taxBuffer">Tax & Expenses (%)</label>
+        <input type="number" id="taxBuffer" placeholder="e.g. 25" min="0" max="80" value="25" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="nonBillable">Unbilled / Admin & Free Time Buffer (%)</label>
+      <input type="number" id="nonBillable" placeholder="e.g. 20" min="0" max="75" value="20" />
+    </div>
+
+    <button class="btn" onclick="calculateRate()">Calculate Hourly Rate</button>
+    <div class="result-box" id="resultBox">
+      <div class="rate-label">Minimum Hourly Rate</div>
+      <div class="rate-value" id="hourlyRate">$0/hr</div>
+      <div class="tier-pill" id="rateTier">Starter Rate</div>
+
+      <div class="breakdown">
+        <div class="stat">
+          <span>Gross Monthly Goal</span>
+          <strong id="grossMonthly">$0</strong>
+        </div>
+        <div class="stat">
+          <span>Billable Hours / Mo</span>
+          <strong id="billableHours">0 hrs</strong>
+        </div>
+        <div class="stat">
+          <span>Day Rate (8h)</span>
+          <strong id="dayRate">$0</strong>
+        </div>
+        <div class="stat">
+          <span>Yearly Gross Est.</span>
+          <strong id="yearlyGross">$0</strong>
+        </div>
+      </div>
+
+      <button class="copy-btn" id="copyBtn" onclick="copyResult()">Copy My Rate Summary</button>
+    </div>
+  </div>
+
+  <script>
+    let lastSummary = "";
+
+    function calculateRate() {
+      const currency = document.getElementById("currency").value;
+      const targetIncome = parseFloat(document.getElementById("targetIncome").value);
+      const weeklyHours = parseFloat(document.getElementById("weeklyHours").value);
+      const taxBuffer = parseFloat(document.getElementById("taxBuffer").value) || 0;
+      const nonBillable = parseFloat(document.getElementById("nonBillable").value) || 0;
+
+      if (!targetIncome || targetIncome <= 0 || !weeklyHours || weeklyHours <= 0) {
+        alert("Please enter valid target income and weekly hours.");
+        return;
+      }
+
+      if (taxBuffer >= 90 || nonBillable >= 90) {
+        alert("Tax and unbilled percentages must be under 90%.");
+        return;
+      }
+
+      const grossMonthly = targetIncome / (1 - taxBuffer / 100);
+      const totalMonthlyHours = weeklyHours * 4.33;
+      const billableMonthlyHours = totalMonthlyHours * (1 - nonBillable / 100);
+      const hourly = grossMonthly / billableMonthlyHours;
+      const dayRate = hourly * 8;
+      const yearlyGross = grossMonthly * 12;
+
+      let tier = "Starter Side Hustle Rate";
+      if (hourly >= 100) {
+        tier = "Premium Consultant Tier";
+      } else if (hourly >= 55) {
+        tier = "Pro Freelancer Tier";
+      } else if (hourly >= 30) {
+        tier = "Solid Growth Tier";
+      }
+
+      document.getElementById("hourlyRate").textContent = `${currency}${hourly.toFixed(2)}/hr`;
+      document.getElementById("rateTier").textContent = tier;
+      document.getElementById("grossMonthly").textContent = `${currency}${Math.round(grossMonthly).toLocaleString()}`;
+      document.getElementById("billableHours").textContent = `${billableMonthlyHours.toFixed(1)} hrs`;
+      document.getElementById("dayRate").textContent = `${currency}${Math.round(dayRate).toLocaleString()}`;
+      document.getElementById("yearlyGross").textContent = `${currency}${Math.round(yearlyGross).toLocaleString()}`;
+
+      lastSummary = `My minimum freelance hourly rate is ${currency}${hourly.toFixed(2)}/hr (${tier}) to hit ${currency}${targetIncome.toLocaleString()}/mo after taxes & unbilled time.`;
+
+      const box = document.getElementById("resultBox");
+      box.style.display = "block";
+      document.getElementById("copyBtn").textContent = "Copy My Rate Summary";
+    }
+
+    function copyResult() {
+      if (!lastSummary) return;
+      navigator.clipboard.writeText(lastSummary).then(() => {
+        document.getElementById("copyBtn").textContent = "Copied to Clipboard!";
+      });
+    }
+  </script>
+</body>
+  </html>
